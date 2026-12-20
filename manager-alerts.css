@@ -1,0 +1,25 @@
+/* GTK 4 dialog helpers launched by the window manager in its private profile. */
+window.background, messagedialog.background, .message.dialog, .alert.dialog, .dialog-host {
+    background: repeating-linear-gradient(to bottom, #fff 0px, #fff 2px, #ebedf0 2px, #ebedf0 3px, #f6f7f9 3px, #f6f7f9 4px);
+    color: #15191e;
+}
+label {
+    font: 13px "Lucida Grande", "DejaVu Sans", sans-serif;
+    color: #15191e;
+    text-shadow: none;
+}
+.heading, .heading label, .title { font-weight: bold; }
+image { color: #a15f00; }
+button {
+    margin: 8px 10px 12px;
+    min-height: 18px;
+    padding: 3px 12px;
+    border: 1px solid #83878c;
+    border-radius: 14px;
+    background: linear-gradient(#b3b6b9, #f2f3f6 10%, white 28%, #f8f9ff 45%, #cdd1d6 52%, #f8f9fa 92%, #c5c8cc);
+    box-shadow: inset 0 1px 1px white, 0 1px 2px alpha(black,.25);
+}
+button:focus, button:active, button.suggested-action, button.default {
+    background: linear-gradient(#1453b8, #6dcaff 12%, #d1efff 31%, #93d4ff 45%, #1678f0 51%, #62c3ff 80%, #c8f6ff 97%, #226ec3);
+    border-color: #1256a8;
+}

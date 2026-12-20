@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Run PureX in a nested, authenticated X server."""
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import tempfile
+import time
+
+with tempfile.TemporaryDirectory(prefix="purex-preview-") as tmp:
+    auth = Path(tmp) / "authority"
+    auth.touch(mode=0o600)
+    number = next(n for n in range(90, 200) if not Path(f"/tmp/.X{n}-lock").exists()
+                  and not Path(f"/tmp/.X11-unix/X{n}").exists())
+    display = f":{number}"
+    subprocess.run(["xauth", "-f", auth, "source", "-"], check=True, text=True,
+                   input=f"add {display} . {secrets.token_hex(16)}\n")
+    env = dict(os.environ, DISPLAY=display, XAUTHORITY=str(auth),
+               PUREX_AUTOSTART="0", PUREX_PREVIEW="1")
+    size = os.getenv("PUREX_SIZE", "1100x750")
+    server = subprocess.Popen(["Xephyr", display, "-screen", size, "-auth", auth,
+                               "-nolisten", "tcp", "-title", "PureX"])
+    try:
+        for _ in range(100):
+            if server.poll() is not None:
+                raise SystemExit("Xephyr could not start. Check the host DISPLAY.")
+            if subprocess.call(["xdpyinfo"], env=env, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL) == 0:
+                break
+            time.sleep(0.05)
+        else:
+            raise SystemExit("Xephyr startup timed out.")
+        launcher = Path(__file__).resolve().with_name("purex")
+        raise SystemExit(subprocess.call(["dbus-run-session", "--", launcher], env=env))
+    finally:
+        server.terminate()
+        server.wait()

@@ -1,0 +1,188 @@
+* {
+    font-family: "Lucida Grande", "DejaVu Sans", sans-serif;
+    font-size: 13px;
+    color: #15191e;
+    text-shadow: none;
+}
+window, dialog, messagedialog.background, .aqua-alert, #toolbar, #status, menubar, #panel {
+    background: repeating-linear-gradient(to bottom, #fff 0px, #fff 2px, #ebedf0 2px, #ebedf0 3px, #f6f7f9 3px, #f6f7f9 4px);
+}
+#panel { border-bottom: 1px solid #617086; }
+menubar { box-shadow: none; padding: 0; }
+menubar > menuitem { padding: 3px 9px; min-height: 18px; }
+#application label { font-weight: bold; }
+menu { padding: 4px 0; background: rgba(250,252,255,.97); border: 1px solid #878d96; }
+menu menuitem { padding: 4px 22px; }
+menu separator { background: #c0c4cc; margin: 3px 0; min-height: 1px; }
+menuitem:hover, iconview:selected, treeview:selected {
+    background: linear-gradient(#6cbcff,#0956c9);
+}
+menuitem:hover > label, iconview:selected, treeview:selected { color: white; }
+menu menuitem > label { color: #15191e; font-weight: normal; }
+menu menuitem:hover > label { color: white; }
+button {
+    padding: 3px 12px;
+    min-height: 17px;
+    min-width: 16px;
+    border: 1px solid #83878c;
+    border-radius: 13px;
+    background: linear-gradient(#b3b6b9, #f2f3f6 10%, white 28%, #f8f9ff 45%, #cdd1d6 52%, #f8f9fa 92%, #c5c8cc);
+    box-shadow: inset 0 1px 1px white, 0 1px 2px alpha(black,.25);
+}
+button:hover { border-color: #4f739a; }
+button:checked, button:active, button.default, button.chosen, #segment button.chosen {
+    background: linear-gradient(#1453b8, #6dcaff 12%, #d1efff 31%, #93d4ff 45%, #1678f0 51%, #62c3ff 80%, #c8f6ff 97%, #226ec3);
+    border-color: #1256a8;
+    box-shadow: inset 0 0 2px #2c65a5, 0 1px 2px alpha(black,.2);
+}
+button:disabled { opacity: .45; }
+#toolbar { border-bottom: 1px solid #aaa; }
+#toolbar button { padding: 1px 5px; border-radius: 6px; }
+#segment button { border-radius: 0; min-width: 19px; padding: 2px 6px; }
+#segment button + button { border-left-width: 0; }
+#segment button:first-child { border-radius: 7px 0 0 7px; }
+#segment button:last-child { border-radius: 0 7px 7px 0; }
+#segment label { font-size: 14px; font-weight: bold; }
+#ancestor { border: none; box-shadow: none; padding: 3px; border-radius: 0; }
+#ancestor:not(.chosen) { background: white; }
+list, list row { background: white; padding: 0; }
+list row:selected { background: #679dea; }
+#ancestor:hover { background: #c6e4ff; }
+treeview header button { padding: 1px 6px; border-radius: 0; }
+scrollbar { background: #eee; }
+scrollbar trough { background: linear-gradient(to right, #aaa, #e2e4e8 20%, #f5f5f5 75%, #c9c9c9); }
+scrollbar slider { min-width: 13px; min-height: 13px; border: 1px solid #4175bb; border-radius: 8px;
+    background: linear-gradient(to right, #4186d9, #bdedff 18%, #68b7fc 40%, #1d77db 54%, #80d0ff 87%, #3378ba); }
+scrollbar.horizontal slider { background: linear-gradient(#4186d9, #bdedff 20%, #68b7fc 40%, #1d77db 54%, #80d0ff); }
+#panel button.extra { border: none; box-shadow: none; background: none; padding: 0 5px; margin: 0; }
+#panel button.extra:hover { background: #a7dbff; }
+#toolbar .place { border-color: transparent; background: none; box-shadow: none; }
+#toolbar .place:hover { border-color: #99a3ad; background: rgba(196,222,255,.65); }
+#toolbar .place.current { border-color: #5597d6; background: rgba(130,196,255,.55); }
+#toolbar label, #status { font-size: 12px; }
+#status { padding: 3px; border-bottom: 1px solid #bbb; }
+iconview, treeview { background-color: white; }
+entry { background: white; caret-color: black; }
+entry selection { background: #356dc3; color: white; }
+textview text { background: white; color: #15191e; }
+textview text selection { background: #356dc3; color: white; }
+#panel button { padding: 0 10px; margin: 2px; }
+notebook, notebook stack, calendar, viewport { background: #f9fafc; }
+notebook header { background: linear-gradient(white, #e0e3e6); }
+notebook tab:checked { background: linear-gradient(#ccefff, #79b7ff); }
+checkbutton check { background: white; border: 1px solid #929ba4; }
+checkbutton check:checked { background: linear-gradient(#b9eaff, #4999ff); color: black; }
+scale trough { background: #b9c7d4; }
+scale slider { background: linear-gradient(white, #b2c7db); }
+iconview { border-radius: 6px; }
+#desktop, #dockwindow { background: transparent; }
+#desktop button, #dock button, #toolbar button.image-button {
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+#desktop button { padding: 5px; }
+#desktop label {
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 1px 3px #001744, 1px 1px 1px #001744;
+}
+#desktop button:hover, #desktop button:focus { background: rgba(5,36,100,.26); }
+#dock image { -gtk-icon-shadow: 1px 2px 2px rgba(10,28,43,.46); }
+#dock {
+    padding: 4px 8px 2px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-bottom: none;
+    background: linear-gradient(rgba(255,255,255,.77),rgba(204,225,245,.55) 7%,rgba(236,247,255,.48) 93%,rgba(114,155,200,.65));
+    border-radius: 3px 3px 0 0;
+}
+#dock button { padding: 1px 4px; }
+#dock.vertical-dock { padding: 6px 3px; border-width: 1px; }
+#dock.vertical-dock button { padding: 3px 1px; }
+#dock.vertical-dock separator { min-height: 1px; margin: 4px 0; }
+#dock button:hover { background: rgba(255,255,255,.44); }
+#dock separator { background: rgba(52,76,105,.55); margin: 4px; min-width: 1px; }
+tooltip, tooltip label { background: #ffffdc; color: black; }
+
+.aqua-alert viewport, .aqua-alert scrolledwindow,
+messagedialog .dialog-action-area, messagedialog .dialog-vbox {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.aqua-alert .alert-message, messagedialog .title {
+    color: #141619;
+    font-weight: bold;
+}
+.aqua-alert .alert-message selection { background: #417bd8; color: white; }
+.aqua-alert .dialog-action-area, messagedialog .dialog-action-area {
+    margin: 0 16px 12px;
+}
+.aqua-alert button, messagedialog button {
+    min-width: 62px;
+    padding: 3px 12px;
+    border-radius: 14px;
+    outline: none;
+}
+.aqua-alert button:focus { box-shadow: 0 0 3px 2px alpha(#4b9cf2, .55); }
+
+
+#digits {
+    font: bold 21px monospace;
+    color: #24312b;
+    background: linear-gradient(#c4cdb5, #edf3db);
+    border: 1px solid #819180;
+    padding: 8px;
+}
+button.light-square, button.dark-square {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+button.light-square { background: #f5ddbc; }
+button.dark-square { background: #a77351; }
+button.light-square label, button.dark-square label { font: 34px "DejaVu Sans"; color: #191818; }
+button.legal { background: #8fc5d9; }
+button.light-square:hover, button.dark-square:hover { box-shadow: inset 0 0 0 3px #2674cc; }
+progressbar trough { background: #dfe4eb; }
+progressbar progress { background: linear-gradient(#aeefff,#287bde); }
+
+#music, #music #toolbar, #music #status {
+    background: repeating-linear-gradient(#dadcde, #c0c3c5 1px, #d3d5d7 2px, #c7cacc 3px);
+}
+#music #toolbar button.transport {
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 95%, white, #ced3d9 50%, #879198 82%, white);
+    box-shadow: inset 0 2px 1px white, 0 1px 3px #64686b;
+}
+#music #toolbar button.transport:active {
+    background: radial-gradient(ellipse at 50% 85%, #d4fbff, #6bbefe 50%, #0b5999 82%, white);
+}
+#music-display {
+    background: linear-gradient(#a4ae8e, #d1dec0 56%, #c1cfa9);
+    border: 1px solid #575f50;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 3px alpha(black,.35), 0 1px white;
+    color: #222f18;
+    font-weight: bold;
+}
+#music searchentry { border-radius: 16px; }
+
+#explorer #toolbar {
+    background: linear-gradient(#ecf6ff, #b3d5f3 55%, #dbeeff);
+    border-bottom: 1px solid #7c97af;
+}
+#explorer #toolbar button {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    min-width: 47px;
+}
+#explorer #toolbar button:hover {
+    background: linear-gradient(#ffffff, #a8ceee);
+    border-color: #769bc2;
+}
+#explorer #toolbar label { font-size: 12px; }
+#explorer #toolbar button:active { background: #96c4e9; }
+#explorer entry { min-height: 19px; padding: 1px 5px; }

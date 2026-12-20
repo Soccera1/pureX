@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=PureX
+Comment=Aqua-inspired UNIX desktop
+Exec=@PREFIX@/bin/purex
+TryExec=@PREFIX@/bin/purex
+Type=Application
